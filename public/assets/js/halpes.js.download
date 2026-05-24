@@ -1,0 +1,286 @@
+(function ($) {
+  "use strict";
+
+  $(document).ready(function () {
+
+    // Popular Causes Progress Bar
+    if ($('.count-bar').length) {
+      $('.count-bar').appear(function () {
+        var el = $(this);
+        var percent = el.data('percent');
+        $(el).css('width', percent).addClass('counted');
+      }, { accY: -50 });
+    }
+
+    // Fact Counter
+    if ($(".count-box").length) {
+      $(".count-box").appear(function () {
+        var $t = $(this),
+          n = $t.find(".count-text").attr("data-stop"),
+          r = parseInt($t.find(".count-text").attr("data-speed"), 10);
+        if (!$t.hasClass("counted")) {
+          $t.addClass("counted");
+          $({ countNum: $t.find(".count-text").text() }).animate({ countNum: n }, {
+            duration: r,
+            easing: "linear",
+            step: function () { $t.find(".count-text").text(Math.floor(this.countNum)); },
+            complete: function () { $t.find(".count-text").text(this.countNum); },
+          });
+        }
+      }, { accY: 0 });
+    }
+
+    // Accordion
+    if ($(".accrodion-grp").length) {
+      var accrodionGrp = $(".accrodion-grp");
+      accrodionGrp.each(function () {
+        var accrodionName = $(this).data("grp-name");
+        var Self = $(this);
+        var accordion = Self.find(".accrodion");
+        Self.addClass(accrodionName);
+        Self.find(".accrodion .accrodion-content").hide();
+        Self.find(".accrodion.active").find(".accrodion-content").show();
+        accordion.each(function () {
+          $(this).find(".accrodion-title").on("click", function () {
+            if ($(this).parent().hasClass("active") === false) {
+              $(".accrodion-grp." + accrodionName).find(".accrodion").removeClass("active");
+              $(".accrodion-grp." + accrodionName).find(".accrodion").find(".accrodion-content").slideUp();
+              $(this).parent().addClass("active");
+              $(this).parent().find(".accrodion-content").slideDown();
+            }
+          });
+        });
+      });
+    }
+
+    // Causes One Carousel
+    if ($(".causes-one__carousel").length) {
+      $(".causes-one__carousel").owlCarousel({
+        loop: true, margin: 30, nav: false, smartSpeed: 500,
+        autoHeight: false, autoplay: true, dots: true, autoplayTimeout: 10000,
+        navText: ['<span class="icon-right-arrow left"></span>', '<span class="icon-right-arrow"></span>'],
+        responsive: { 0: { items: 1 }, 600: { items: 1 }, 800: { items: 2 }, 1024: { items: 3 }, 1200: { items: 3 } },
+      });
+    }
+
+    // Causes Two Carousel
+    if ($(".causes-two__carousel").length) {
+      $(".causes-two__carousel").owlCarousel({
+        loop: true, margin: 30, nav: false, smartSpeed: 500,
+        autoHeight: false, autoplay: true, dots: true, autoplayTimeout: 10000,
+        navText: ['<span class="icon-right-arrow left"></span>', '<span class="icon-right-arrow"></span>'],
+        responsive: { 0: { items: 1 }, 600: { items: 1 }, 800: { items: 2 }, 1024: { items: 3 }, 1200: { items: 4 } },
+      });
+    }
+
+    // Causes Three Carousel
+    if ($(".causes-three__carousel").length) {
+      $(".causes-three__carousel").owlCarousel({
+        loop: true, margin: 30, nav: false, smartSpeed: 500,
+        autoHeight: false, autoplay: true, dots: true, autoplayTimeout: 10000,
+        navText: ['<span class="icon-right-arrow left"></span>', '<span class="icon-right-arrow"></span>'],
+        responsive: { 0: { items: 1 }, 600: { items: 1 }, 800: { items: 2 }, 1024: { items: 3 }, 1200: { items: 3 } },
+      });
+    }
+
+    // Testimonial One Carousel
+    if ($(".testimonial-one__carousel").length) {
+      $(".testimonial-one__carousel").owlCarousel({
+        loop: true, margin: 30, nav: true, smartSpeed: 500,
+        autoHeight: false, autoplay: true, dots: false, autoplayTimeout: 10000,
+        navText: ['<span class="icon-right-arrow left"></span>', '<span class="icon-right-arrow"></span>'],
+        responsive: { 0: { items: 1 }, 600: { items: 1 }, 800: { items: 2 }, 1024: { items: 2 }, 1200: { items: 2 } },
+      });
+    }
+
+    // Events One Carousel
+    if ($(".events-one__carousel").length) {
+      $(".events-one__carousel").owlCarousel({
+        loop: true, margin: 30, nav: true, smartSpeed: 500,
+        autoHeight: false, autoplay: true, dots: false, autoplayTimeout: 10000,
+        navText: ['<span class="icon-right-arrow left"></span>', '<span class="icon-right-arrow"></span>'],
+        responsive: { 0: { items: 1 }, 600: { items: 1 }, 800: { items: 2 }, 1024: { items: 3 }, 1200: { items: 3 } },
+      });
+    }
+
+    // Gallery One Carousel
+    if ($(".gallery-one__carousel").length) {
+      $(".gallery-one__carousel").owlCarousel({
+        loop: true, margin: 20, nav: false, smartSpeed: 500,
+        autoHeight: false, autoplay: true, dots: false, autoplayTimeout: 10000,
+        navText: ['<span class="icon-right-arrow left"></span>', '<span class="icon-right-arrow"></span>'],
+        responsive: { 0: { items: 1 }, 600: { items: 1 }, 800: { items: 2 }, 1024: { items: 3 }, 1200: { items: 5 } },
+      });
+    }
+
+    // Brand One Carousel
+    if ($(".brand-one__carousel").length) {
+      $(".brand-one__carousel").owlCarousel({
+        loop: true, margin: 0, nav: false, smartSpeed: 500,
+        autoHeight: false, autoplay: true, dots: false, autoplayTimeout: 10000,
+        navText: ['<span class="icon-right-arrow left"></span>', '<span class="icon-right-arrow"></span>'],
+        responsive: { 0: { items: 1 }, 600: { items: 2 }, 800: { items: 3 }, 1024: { items: 4 }, 1200: { items: 5 } },
+      });
+    }
+
+    // Scroll to target
+    if ($(".scroll-to-target").length) {
+      $(".scroll-to-target").on("click", function () {
+        var target = $(this).attr("data-target");
+        $("html, body").animate({ scrollTop: $(target).offset().top }, 1000);
+        return false;
+      });
+    }
+
+    // Mobile Nav
+    if ($(".mobile-nav__toggler").length) {
+      $(".mobile-nav__toggler").on("click", function (e) {
+        e.preventDefault();
+        $(".mobile-nav__wrapper").toggleClass("expanded");
+        $("body").toggleClass("locked");
+      });
+    }
+
+    // Search
+    if ($(".search-toggler").length) {
+      $(".search-toggler").on("click", function (e) {
+        e.preventDefault();
+        $(".search-popup").toggleClass("active");
+        $(".mobile-nav__wrapper").removeClass("expanded");
+        $("body").toggleClass("locked");
+      });
+    }
+
+    // Dynamic year
+    if ($(".dynamic-year").length) {
+      let date = new Date();
+      $(".dynamic-year").html(date.getFullYear());
+    }
+
+    // WOW Animation - protected
+    if ($(".wow").length && typeof WOW !== "undefined") {
+      var wow = new WOW({
+        boxClass: "wow",
+        animateClass: "animated",
+        mobile: true,
+        live: true,
+      });
+      wow.init();
+    }
+
+    // Odometer
+    if ($(".odometer").length) {
+      $(".odometer").each(function () {
+        $(this).appear(function () {
+          var countNumber = $(this).attr("data-count");
+          $(this).html(countNumber);
+        });
+      });
+    }
+
+    // Nav menu
+    function dynamicCurrentMenuClass(selector) {
+      let FileName = window.location.href.split("/").reverse()[0];
+      selector.find("li").each(function () {
+        let anchor = $(this).find("a");
+        if ($(anchor).attr("href") == FileName) {
+          $(this).addClass("current");
+        }
+      });
+      selector.children("li").each(function () {
+        if ($(this).find(".current").length) {
+          $(this).addClass("current");
+        }
+      });
+      if ("" == FileName) {
+        selector.find("li").eq(0).addClass("current");
+      }
+    }
+
+    if ($(".main-menu__list").length) {
+      let mainNavUL = $(".main-menu__list");
+      dynamicCurrentMenuClass(mainNavUL);
+    }
+
+    if ($(".main-menu__list").length && $(".mobile-nav__container").length) {
+      let navContent = document.querySelector(".main-menu__list").outerHTML;
+      let mobileNavContainer = document.querySelector(".mobile-nav__container");
+      mobileNavContainer.innerHTML = navContent;
+    }
+
+    // Swiper init
+    function thmSwiperInit() {
+      const swiperElm = document.querySelectorAll(".thm-swiper__slider");
+      swiperElm.forEach(function (swiperelm) {
+        const swiperOptions = JSON.parse(swiperelm.dataset.swiperOptions);
+        new Swiper(swiperelm, swiperOptions);
+      });
+    }
+
+    // Tiny slider init
+    function thmTinyInit() {
+      const tinyElm = document.querySelectorAll(".thm-tiny__slider");
+      tinyElm.forEach(function (tinyElm) {
+        const tinyOptions = JSON.parse(tinyElm.dataset.tinyOptions);
+        tns(tinyOptions);
+      });
+    }
+
+    // Window load
+    $(window).on("load", function () {
+      if ($(".preloader").length) {
+        $(".preloader").fadeOut();
+      }
+      thmSwiperInit();
+      thmTinyInit();
+
+      if ($('.jarallax').length) {
+    $('.jarallax').jarallax({
+        speed: 0.2,
+        imgPosition: '50% 0%'
+    });
+}
+
+      if ($(".post-filter").length) {
+        var postFilterList = $(".post-filter li");
+        $(".filter-layout").isotope({
+          filter: ".filter-item",
+          animationOptions: { duration: 500, easing: "linear", queue: false },
+        });
+        postFilterList.on("click", function () {
+          var Self = $(this);
+          var selector = Self.attr("data-filter");
+          postFilterList.removeClass("active");
+          Self.addClass("active");
+          $(".filter-layout").isotope({
+            filter: selector,
+            animationOptions: { duration: 500, easing: "linear", queue: false },
+          });
+          return false;
+        });
+      }
+    });
+
+    // Window scroll
+    $(window).on("scroll", function () {
+      if ($(".stricked-menu").length) {
+        var headerScrollPos = 130;
+        var stricky = $(".stricked-menu");
+        if ($(window).scrollTop() > headerScrollPos) {
+          stricky.addClass("stricky-fixed");
+        } else {
+          stricky.removeClass("stricky-fixed");
+        }
+      }
+      if ($(".scroll-to-top").length) {
+        if ($(window).scrollTop() > 100) {
+          $(".scroll-to-top").fadeIn(500);
+        } else {
+          $(".scroll-to-top").fadeOut(500);
+        }
+      }
+    });
+
+  }); // end document ready
+
+})(jQuery);

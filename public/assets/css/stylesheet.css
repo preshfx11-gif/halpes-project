@@ -1,0 +1,62 @@
+@font-face {
+    font-family: 'reeyregular';
+    /* This is the path that I confirmed is working on your server */
+    src: url('/assets/vendors/reey-regular-webfont.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'icomoon';
+    /* Do the same for icomoon */
+    src: url('/assets/vendors/icomoon.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Force the bars to use their data-percent value */
+.causes-one__progress .bar-inner {
+    width: 36% !important; /* Change this to the actual % you want */
+}
+.causes-one__progress .count-text {
+    opacity: 1 !important;
+}
+
+.join-one-bg {
+    background-image: url('/assets/images/backgrounds/join-one-bg.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+/* .causes-one__img img {
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+}
+
+.causes-one__img img:hover {
+    filter: grayscale(0%);
+} */
+
+.join-one-bg {
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+}
+
+.join-one-bg:hover {
+    filter: grayscale(0%);
+}
+/* Make the slider container wider so the big text has room to breathe */
+.main-slider .container {
+    max-width: 1200px !important; /* Increase from 540px to 1200px */
+    width: 100% !important;
+}
+
+/* Ensure the column takes up enough space */
+.main-slider .col-lg-8 {
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+}
+
+.main-slider h2 {
+    white-space: nowrap; /* Prevents the text from jumping to the next line too early */
+}

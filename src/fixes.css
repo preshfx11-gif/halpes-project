@@ -1,0 +1,49 @@
+/* ── CAUSES SECTION FIXES ── */
+.causes-one { isolation: isolate; }
+.causes-one__single { position: relative; z-index: 1; }
+
+/* Force carousel visible if Owl Carousel JS hasn't fired */
+.causes-one__carousel .owl-stage-outer {
+  display: block !important;
+  overflow: visible !important;
+}
+.causes-one__carousel .owl-stage {
+  transform: none !important;
+}
+.causes-one__carousel .owl-item {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block;
+  width: 100%;
+}
+
+/* ── FOOTER FIXES ── */
+.site-footer { overflow: hidden; }        /* contains the runaway ::before */
+.site-footer-bg { z-index: 0; }
+.site-footer-bg:before { z-index: 1; }
+.site-footer__top,
+.site-footer__bottom { position: relative; z-index: 2; }
+.site-footer__bottom { overflow: hidden; } /* kills the -10000000000px right */
+
+/* ── SLIDER FIXES (if Swiper/Owl transforms are hardcoded) ── */
+.swiper-wrapper,
+.owl-stage { transform: none !important; }
+.swiper-slide,
+.owl-item { opacity: 1 !important; visibility: visible !important; }
+
+.main-slider .swiper-slide-active h2 {
+    animation: fadeInUp 1s ease forwards;
+    animation-delay: 0.5s;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

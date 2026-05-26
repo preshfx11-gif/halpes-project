@@ -79,12 +79,6 @@ h6 {
 
 
 
-::placeholder {
-    color: inherit;
-    opacity: 1;
-}
-
-
 .page-wrapper {
     position: relative;
     margin: 0 auto;
